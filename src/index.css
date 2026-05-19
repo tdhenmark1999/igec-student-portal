@@ -38,6 +38,27 @@ html, body, #root {
 .status-not-commenced   { background:#fbcfe8; color:#9d174d; }
 .status-unknown         { background:#e5e7eb; color:#374151; }
 
+/* Office cell colors (background of the std.office cell) */
+.office-cell {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.office-dubai     { background:#fed7aa; color:#9a3412; } /* desert orange */
+.office-melbourne { background:#bbf7d0; color:#14532d; } /* green */
+.office-kuwait    { background:#fecaca; color:#991b1b; } /* red */
+.office-jeddah    { background:#fef3c7; color:#92400e; } /* yellow */
+.office-hq        { background:#e9d5ff; color:#6b21a8; } /* purple */
+.office-amman     { background:#bfdbfe; color:#1e40af; } /* blue */
+.office-sydney    { background:#a5f3fc; color:#155e75; } /* teal */
+.office-riyadh    { background:#fde68a; color:#78350f; } /* amber */
+.office-tehran    { background:#c7d2fe; color:#3730a3; } /* indigo */
+.office-baghdad   { background:#fbcfe8; color:#9d174d; } /* pink */
+.office-default   { background:#e5e7eb; color:#374151; }
+
 /* Filter chips bar above grid */
 .filter-chip {
   display: inline-flex;

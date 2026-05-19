@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { useParams, NavLink, Routes, Route, Navigate } from "react-router-dom";
+import { useParams, NavLink, Routes, Route, Navigate, Link } from "react-router-dom";
 import { findStudent, initials, colorFromString } from "../lib/data.js";
 import { stageBadgeHtml, parseStage, stageClass } from "../lib/stage.js";
+import { showDistinctLevel, levelCode, levelColor } from "../lib/levels.js";
 
 const SECTIONS = [
   { id: "overview",  label: "Overview" },
@@ -34,7 +35,10 @@ export default function StudentProfile() {
   return (
     <div className="flex flex-col h-full">
       {/* Sticky student basic info */}
-      <div className="sticky top-0 z-10 bg-white border-b border-gray-200 px-6 py-4 shadow-sm">
+      <div className="sticky top-0 z-10 bg-white border-b border-gray-200 px-6 py-3 shadow-sm">
+        <div className="flex items-center gap-2 text-sm text-gray-500 mb-2">
+          <Link to="/students" className="text-pink-600 hover:underline">← Back to Listing</Link>
+        </div>
         <div className="flex items-center gap-4">
           <span
             className="inline-flex items-center justify-center w-14 h-14 rounded-full font-semibold text-lg"
@@ -108,10 +112,26 @@ function OverviewSection({ s }) {
 
 function ProgramsSection({ s }) {
   const programs = s.programs || [];
+  const distinctLevels = showDistinctLevel(programs);
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center gap-3">
         <h2 className="text-lg font-semibold text-gray-800">Programs ({programs.length})</h2>
+        <div className="flex gap-1 ml-auto">
+          {distinctLevels.map((lvl) => {
+            const code = levelCode(lvl);
+            return (
+              <span
+                key={lvl}
+                title={lvl}
+                className="inline-flex items-center justify-center w-7 h-7 rounded-full text-[10px] font-bold border-2 border-white shadow-sm"
+                style={{ background: levelColor(code), color: "#1f2937" }}
+              >
+                {code}
+              </span>
+            );
+          })}
+        </div>
       </div>
 
       {programs.length === 0 && (

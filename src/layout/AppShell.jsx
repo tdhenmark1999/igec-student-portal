@@ -21,15 +21,11 @@ export default function AppShell() {
   return (
     <div className="flex h-screen overflow-hidden bg-gray-50">
       {/* Side nav */}
-      <aside className="w-60 shrink-0 bg-white border-r border-gray-200 flex flex-col">
-        <div className="px-4 py-4 border-b border-gray-200">
-          <div className="text-pink-600 font-semibold text-sm leading-tight">
-            International Group for
-            <br />
-            Educational Consultancy
-          </div>
+      <aside className="w-44 shrink-0 bg-white border-r border-gray-200 flex flex-col">
+        <div className="h-14 flex items-center px-4 border-b border-gray-200">
+          <div className="text-pink-600 font-bold text-lg tracking-wider">IGEC</div>
         </div>
-        <div className="px-4 py-3 text-sm font-medium text-gray-700">
+        <div className="px-4 py-2 text-xs font-medium text-gray-700 border-b border-gray-100">
           Mohammad Nimrawi
         </div>
         <nav className="flex-1 overflow-y-auto text-sm">
