@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background: #f7f7fa;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* DHTMLX grid fine-tuning */
+.dhx_grid-row {
+  height: 32px !important;
+}
+
+/* Status badge color map (parses base stage out of std_stage) */
+.status-cell {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.status-commenced       { background:#d1fae5; color:#065f46; }
+.status-pipelined       { background:#a7f3d0; color:#065f46; }
+.status-offered-uncond  { background:#bbf7d0; color:#14532d; }
+.status-offered-cond    { background:#fef3c7; color:#92400e; }
+.status-lodged          { background:#bfdbfe; color:#1e40af; }
+.status-awaiting        { background:#dbeafe; color:#1e40af; }
+.status-coe             { background:#e0e7ff; color:#3730a3; }
+.status-info            { background:#fed7aa; color:#9a3412; }
+.status-new             { background:#fde68a; color:#92400e; }
+.status-rejected        { background:#fecaca; color:#991b1b; }
+.status-no-active       { background:#fee2e2; color:#991b1b; }
+.status-not-commenced   { background:#fbcfe8; color:#9d174d; }
+.status-unknown         { background:#e5e7eb; color:#374151; }
+
+/* Filter chips bar above grid */
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: #d1fae5;
+  border: 1px solid #6ee7b7;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #065f46;
+}
+.filter-chip button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: #065f46;
+  font-size: 14px;
+  line-height: 1;
+}
